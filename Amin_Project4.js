@@ -26,6 +26,7 @@ var createScene = async function () {
       1.  BASIC SCENE SETUP
    ———————————————————— */
    const scene = new BABYLON.Scene(engine);
+    sceneToRender = scene;
 
    // Even, realistic PBR lighting for any GLB (⚠️ NEW)
    scene.createDefaultEnvironment({
