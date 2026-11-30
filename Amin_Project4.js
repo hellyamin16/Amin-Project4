@@ -26,7 +26,6 @@ var createScene = async function () {
       1.  BASIC SCENE SETUP
    ———————————————————— */
    const scene = new BABYLON.Scene(engine);
-    sceneToRender = scene;
 
    // Even, realistic PBR lighting for any GLB (⚠️ NEW)
    scene.createDefaultEnvironment({
@@ -148,7 +147,6 @@ var createScene = async function () {
        floorMeshes: [ground]
     });
 
-    try {
     let grabbedMesh = null;
     xrHelper.input.onControllerAddedObservable.add((controller) => {
     controller.onMotionControllerInitObservable.add((mc) => {
@@ -172,9 +170,7 @@ var createScene = async function () {
 
     return scene;
     };
-    } catch (error) {
-    console.log("VR not available on this device");
-    }
+
 
     window.initFunction = async function() {
                                 
